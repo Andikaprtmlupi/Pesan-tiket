@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Pemesanan Tiket Pesawat</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="#">AirTicket</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="container mt-4">
+    <div class="p-5 bg-white rounded shadow text-center">
+        <h1>Pesan Tiket Pesawat</h1>
+        <p>Mudah, Cepat, dan Terpercaya</p>
+    </div>
+</div>
+
+<!-- FORM PEMESANAN -->
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-body">
+
+            <h4 class="mb-3">Form Pemesanan</h4>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label>Asal</label>
+                    <input type="text" id="asal" class="form-control" placeholder="Contoh: Pekanbaru">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Tujuan</label>
+                    <input type="text" id="tujuan" class="form-control" placeholder="Contoh: Jakarta">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Tanggal Berangkat</label>
+                    <input type="date" id="tanggal" class="form-control">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Jumlah Penumpang</label>
+                    <input type="number" id="penumpang" class="form-control" min="1" value="1">
+                </div>
+
+            </div>
+
+            <button class="btn btn-primary w-100" onclick="cariTiket()">Cari Tiket</button>
+
+        </div>
+    </div>
+</div>
+
+<div id="notifikasi"></div>
+
+<form id="formTiket"></form>
+
+<!-- HASIL -->
+<div class="container mt-4">
+    <div id="hasil"></div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-primary text-white text-center mt-5 p-3">
+    © 2026 AirTicket
+</footer>
+
+<!-- SCRIPT -->
+<script>
+function cariTiket() {
+    let asal = document.getElementById("asal").value;
+    let tujuan = document.getElementById("tujuan").value;
+    let tanggal = document.getElementById("tanggal").value;
+    let penumpang = document.getElementById("penumpang").value;
+
+    let harga = 1000000 * penumpang;
+
+    document.getElementById("hasil").innerHTML = `
+        <div class="card shadow">
+            <div class="card-body">
+                <h5>Hasil Pencarian</h5>
+                <p><b>Rute:</b> ${asal} → ${tujuan}</p>
+                <p><b>Tanggal:</b> ${tanggal}</p>
+                <p><b>Penumpang:</b> ${penumpang}</p>
+                <p><b>Maskapai:</b> Lion Air</p>
+                <p><b>Harga Total:</b> Rp ${harga.toLocaleString()}</p>
+                <button class="btn btn-success" onclick="pesanTiket()">Pesan Sekarang</button>
+            </div>
+        </div>
+    `;
+}
+
+function pesanTiket() {
+    // tampilkan notifikasi
+    document.getElementById("hasil").innerHTML = `
+        <div class="alert alert-success">
+            ✅ Tiket berhasil dipesan!
+        </div>
+    `;
+
+    // reset form (kosongkan input)
+    document.getElementById("formTiket").reset();
+
+    // setelah 10 detik, hapus notifikasi
+    setTimeout(() => {
+        document.getElementById("hasil").innerHTML = "";
+    }, 10000);
+}
+
+</script>
+
+</body>
+</html>
